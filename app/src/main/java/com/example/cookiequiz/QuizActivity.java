@@ -39,6 +39,7 @@ public class QuizActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_quiz);
 
+        CookieManager.refreshCookieCount(this, R.id.actQuiz_noCookie_text);
 
         actualQuestion = findViewById(R.id.actQuiz_noQuestion_ActualQuestion);
         question = findViewById(R.id.actQuiz_QuestionText);
@@ -138,6 +139,11 @@ public class QuizActivity extends AppCompatActivity {
 
     }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
+        CookieManager.refreshCookieCount(this, R.id.actQuiz_noCookie_text);
+    }
 
     private void resetAnswerButton(AppCompatButton answer){
         answer.setBackgroundResource(R.drawable.answer_button);

@@ -1,3 +1,4 @@
+.DS_Store
 *.iml
 .gradle
 /local.properties
@@ -7,9 +8,13 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
+.idea/misc.xml
+.idea/compiler.xml
+.idea/vcs.xml
+.idea/dexCounts.xml
 /build
+/app/build
 /captures
 .externalNativeBuild
 .cxx
-local.properties
+google-services.json

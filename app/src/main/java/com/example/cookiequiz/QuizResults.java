@@ -30,8 +30,13 @@ public class QuizResults extends AppCompatActivity {
 
         final int getCorrectAnswers = getIntent().getIntExtra("correct", 0);
 
+        int earnedCookies = getCorrectAnswers * 10;
+        CookieManager.addCookies(this, earnedCookies);
+
+        int totalCookies = CookieManager.getTotalCookies(this);
+
         String correctAnswerString = "You answered " + String.valueOf(getCorrectAnswers) +"\nquestions correctly.";
-        String wonCookiesString = String.valueOf(getCorrectAnswers*10) +" Cookies";
+        String wonCookiesString = String.valueOf(earnedCookies) +" Cookies";
 
         correctAnswer.setText(correctAnswerString);
         wonCookies.setText(wonCookiesString);

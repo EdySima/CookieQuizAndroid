@@ -26,6 +26,7 @@ public class MainActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_main);
 
+        CookieManager.refreshCookieCount(this, R.id.actMain_noCookie_text);
         final Button startBtn = findViewById(R.id.actMain_SinglePlayer_Button);
 
         startBtn.setOnClickListener(new View.OnClickListener() {
@@ -35,6 +36,12 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        CookieManager.refreshCookieCount(this, R.id.actMain_noCookie_text);
     }
 
     public void logout(View view) {
